@@ -1,28 +1,118 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>天体観測ナビ</title>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>天体観測ナビ | 今夜の月・惑星・星空の暗さがわかるアプリ</title>
+<meta name="description" content="今夜の星空の暗さ、月の満ち欠け、見える惑星がひと目でわかる星空観察アプリ。北極星の道しるべ、流星群の通知、ウィジェットつき。無料・広告なし。iPhone・Android に対応。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="天体観測ナビ">
+<meta property="og:description" content="今夜の月・惑星・星空の暗さがわかる、星空観察のアプリ。無料・広告なし">
+<meta property="og:image" content="https://endomotoki.github.io/tentai-navi/img/ogp.jpg">
+<meta property="og:url" content="https://endomotoki.github.io/tentai-navi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
 <style>
-:root{--bg:#f3f1ec;--card:#fbfaf7;--line:#dedad1;--text:#1f262e;--muted:#6b7178;--red:#3b5f9f;--link:#3f6f93}
-@media (prefers-color-scheme:dark){:root{--bg:#12151f;--card:#1a1e2b;--line:#2a3042;--text:#e8e6e1;--muted:#a3a8ae;--red:#8fa9e0;--link:#8fb7d6}}
+:root{--bg:#080b22;--card:#141a38;--text:#eef1ff;--muted:#aab2d8;--acc:#ffd27a;--line:#272f5a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-feature-settings:"palt"}
-main{max-width:720px;margin:0 auto;padding:32px 18px 56px}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--red);margin:0 0 4px}
-h1{font-size:24px;margin:0 0 6px;letter-spacing:.06em}h2{font-size:16px;margin:30px 0 6px;padding-top:14px;border-top:1px solid var(--line);letter-spacing:.04em}
-h3{font-size:15px;margin:18px 0 2px}.muted{color:var(--muted);font-size:13px}a{color:var(--link)}
-.links a{margin-right:16px}
-</style></head><body><main>
-<p class="eyebrow">TENTAI NAVI</p>
-<h1>天体観測ナビ</h1>
-<p>今夜の月と惑星、星空の暗さ、北極星や南十字星の探しかたが、ひと目でわかる、星空観察のアプリです。観測地は、現在地のほか、日本全国の好きな場所を選べます。</p>
-<ul>
-<li>今夜の月（月齢カレンダー、月の出・月の入り）と、見える惑星</li>
-<li>雲量と月明かりから出す「星空の暗さ」</li>
-<li>北極星・南十字星を、スマホをかざして探す道しるべ</li>
-<li>満月・流星群・惑星の見ごろ・日食や月食の通知</li>
-<li>ホーム画面のウィジェット、目に優しい赤色ナイトモード</li>
-<li>星や宇宙のしくみを、指で動かして学べる「まなぶ」</li>
-</ul>
-<p>無料で、広告はありません。</p>
-<p class="links"><a href="./support.html">サポート</a><a href="./privacy.html">プライバシーポリシー</a></p>
-</main></body></html>
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.sky{height:clamp(190px,36vw,460px);background:#080b22 url(img/hero.jpg) center/cover no-repeat}
+header.hero{padding:0 20px 40px;text-align:center}
+.hero img.icon{width:112px;height:112px;border-radius:26px;box-shadow:0 6px 28px rgba(0,0,0,.5);margin-top:-40px;position:relative;border:1px solid var(--line)}
+h1{font-size:34px;line-height:1.3;margin:18px 0 8px;letter-spacing:.04em}
+.lead{color:var(--muted);margin:0 auto 28px;max-width:34em}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-block;background:var(--acc);color:#1a1405;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px}
+.btn.sub{background:transparent;color:var(--text);border:1.5px solid var(--text)}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:8px 20px 24px;scroll-snap-type:x mandatory;justify-content:safe center}
+.shots img{height:420px;width:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.45);scroll-snap-align:center;flex:none}
+h2{font-size:22px;margin:48px 0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card b{display:block;color:var(--acc);margin-bottom:2px}
+.card span{color:var(--muted);font-size:14px;line-height:1.7;display:block}
+.cta{text-align:center;margin:56px 0 24px}
+.note{color:var(--muted);font-size:13px;text-align:center}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 48px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted);margin:0 10px;display:inline-block}
+.promo{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-top:12px}
+.promo img{width:56px;height:56px;border-radius:13px;flex:none}
+.promo .t{flex:1;min-width:0}
+.promo b{display:block;font-size:15px}
+.promo small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.promo .go{display:flex;flex-direction:column;gap:6px;flex:none}
+.promo .go a{display:block;padding:7px 14px;border-radius:999px;background:#3b4a9c;color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;text-align:center}
+@media (max-width:520px){.promo{flex-wrap:wrap}.promo .t{flex:1 0 calc(100% - 80px)}.promo .go{flex-direction:row;width:100%}.promo .go a{flex:1}}
+</style>
+</head>
+<body>
+<div class="sky" role="img" aria-label="今夜、星はよく見える？ 星空の暗さ・月・惑星が、ひと目でわかる"></div>
+<header class="hero wrap">
+  <img class="icon" src="img/icon.png" alt="天体観測ナビのアイコン" width="112" height="112">
+  <h1>天体観測ナビ</h1>
+  <p class="lead">今夜の月と惑星、星空の暗さがひと目でわかる、星空観察のアプリです。無料で、広告もアカウント登録もありません。</p>
+  <div class="stores">
+    <a class="btn" href="https://apps.apple.com/jp/app/id6840691105">App Store（iPhone）</a>
+    <a class="btn sub" href="https://play.google.com/store/apps/details?id=com.endomotoki.tentai">Google Play（Android）</a>
+  </div>
+</header>
+
+<div class="shots" aria-label="アプリの画面">
+  <img src="img/shot-1-tonight.jpg" alt="今夜の星空の暗さの画面" width="193" height="420">
+  <img src="img/shot-2-moon.jpg" alt="月齢カレンダーの画面" width="193" height="420" loading="lazy">
+  <img src="img/shot-3-planets.jpg" alt="今夜の惑星の画面" width="193" height="420" loading="lazy">
+  <img src="img/shot-4-guide.jpg" alt="北極星の道しるべの画面" width="193" height="420" loading="lazy">
+  <img src="img/shot-5-learn.jpg" alt="まなぶの画面" width="193" height="420" loading="lazy">
+  <img src="img/shot-6-night.jpg" alt="赤色ナイトモードの画面" width="193" height="420" loading="lazy">
+</div>
+
+<main class="wrap">
+  <h2>今夜の空が、ひと目で</h2>
+  <div class="grid">
+    <div class="card"><b>星空の暗さ</b><span>月明かりの強さから、今夜の星空の暗さを100点満点で表示します。雲量の予報と、星空が暗くなる時間もわかります。</span></div>
+    <div class="card"><b>月の満ち欠け</b><span>月齢カレンダーで毎日の月の形がわかります。日付をタップすると、月の出・南中・月の入りの時刻と方角も。</span></div>
+    <div class="card"><b>見える惑星</b><span>水星から海王星まで、今夜の出入りの時刻と見やすさを、バーでくらべられます。</span></div>
+  </div>
+
+  <h2>外に出たときに便利</h2>
+  <div class="grid">
+    <div class="card"><b>北極星・南十字星の道しるべ</b><span>スマホをかざすと、方角と高さで案内します。星座からたどる方法も、図で解説します。</span></div>
+    <div class="card"><b>見ごろの通知</b><span>満月・新月、流星群、惑星の見ごろ、日食・月食、月と惑星の接近をお知らせします。種類は選べます。</span></div>
+    <div class="card"><b>ウィジェット</b><span>月と星空の暗さ、今夜の惑星、月の出・月の入りの3種類を、ホーム画面に置けます。</span></div>
+    <div class="card"><b>赤色ナイトモード</b><span>暗さに慣れた目を守る、赤い画面です。日没後に自動でオンにもできます。</span></div>
+  </div>
+
+  <h2>指で動かして、まなぶ</h2>
+  <div class="grid">
+    <div class="card"><b>宇宙のしくみ</b><span>ニュートンの大砲、ケプラーの法則、ボイジャーで行く宇宙の広さ。</span></div>
+    <div class="card"><b>月と星の動き</b><span>月の満ち欠け、東西南北の星の動き、北極星と歳差運動。</span></div>
+    <div class="card"><b>星座は立体</b><span>夏の大三角を横から見て、デネブが暗く見えるわけを確かめます。</span></div>
+  </div>
+
+  <div class="cta">
+    <div class="stores">
+      <a class="btn" href="https://apps.apple.com/jp/app/id6840691105">App Store でダウンロード</a>
+      <a class="btn sub" href="https://play.google.com/store/apps/details?id=com.endomotoki.tentai">Google Play で入手</a>
+    </div>
+    <p class="note">無料・広告なし。方位を使う機能は、センサーのある端末で使えます。雲量は予報です。</p>
+  </div>
+
+  <h2>ほかのアプリ</h2>
+  <div class="promo">
+    <img src="img/parking.jpg" alt="" width="56" height="56">
+    <div class="t"><b>駐車練習</b><small>バック駐車・縦列駐車を、ミラーとバックモニターを見ながら練習できるゲーム</small></div>
+    <div class="go"><a href="https://apps.apple.com/jp/app/id6835015784">App Store</a><a href="https://play.google.com/store/apps/details?id=com.endomotoki.parking">Google Play</a></div>
+  </div>
+  <div class="promo">
+    <img src="img/snowdrive.jpg" alt="" width="56" height="56">
+    <div class="t"><b>雪道運転</b><small>凍った道のブレーキやスリップを、事故の心配なく練習できます</small></div>
+    <div class="go"><a href="https://apps.apple.com/jp/app/id6839108177">App Store</a><a href="https://play.google.com/store/apps/details?id=com.endomotoki.snowdrive">Google Play</a></div>
+  </div>
+</main>
+
+<footer>
+  <a href="privacy.html">プライバシーポリシー</a><a href="support.html">サポート</a><a href="https://endomotoki.github.io/">EndoMotoki のアプリ</a>
+</footer>
+</body>
+</html>

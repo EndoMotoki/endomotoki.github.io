@@ -12,16 +12,22 @@ a.app span{color:var(--muted);font-size:13px}
 div.app{background:var(--card);border-radius:12px;padding:16px 18px;margin:0 0 12px}
 div.app b{display:block;font-size:17px;color:var(--acc)}
 div.app span{color:var(--muted);font-size:13px}
-.stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.app .head{display:flex;gap:14px;align-items:flex-start}
+.app .icon{width:72px;height:72px;border-radius:16px;flex:none;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.app .body{min-width:0}
+.app .body b{margin-bottom:2px;line-height:1.5}
+.app .body span{display:block;line-height:1.7}
+.stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media (max-width:420px){.app .icon{width:60px;height:60px;border-radius:14px}}
 .stores a{color:var(--text);text-decoration:none;font-size:13px;border:1px solid #3a4048;border-radius:999px;padding:4px 12px}
 </style></head><body><main>
 <h1>EndoMotoki のアプリ</h1>
-<div class="app"><b>駐車練習</b><span>バック・前向き・縦列駐車と出庫を練習できるゲーム（iPhone / iPad / Android）</span>
+<div class="app"><div class="head"><a href="./parking-game/"><img class="icon" src="img/parking.png" alt="駐車練習のアイコン" width="72" height="72"></a><div class="body"><b>駐車練習</b><span>バック・前向き・縦列駐車と出庫を練習できるゲーム（iPhone / iPad / Android）</span></div></div>
   <div class="stores"><a href="https://apps.apple.com/jp/app/id6835015784">App Store（iPhone / iPad）</a><a href="https://play.google.com/store/apps/details?id=com.endomotoki.parking">Google Play（Android）</a><a href="./parking-game/">紹介ページ</a></div></div>
-<div class="app"><b>雪道運転</b><span>凍結路・圧雪路・トンネルで、ABS や横滑り防止装置、逆ハンドルを体験しながら雪道運転を練習できるゲーム（iPhone / iPad / Android）</span>
+<div class="app"><div class="head"><a href="./snow-drive/"><img class="icon" src="img/snow.png" alt="雪道運転のアイコン" width="72" height="72"></a><div class="body"><b>雪道運転</b><span>凍結路・圧雪路・トンネルで、ABS や横滑り防止装置、逆ハンドルを体験しながら雪道運転を練習できるゲーム（iPhone / iPad / Android）</span></div></div>
   <div class="stores"><a href="https://apps.apple.com/jp/app/id6839108177">App Store（iPhone / iPad）</a><a href="https://play.google.com/store/apps/details?id=com.endomotoki.snowdrive">Google Play（Android）</a><a href="./snow-drive/">紹介ページ</a></div></div>
-<div class="app"><b>天体観測ナビ</b><span>今夜の月と惑星、星空の暗さがわかる、星空観察のアプリ（iPhone / Android）</span>
+<div class="app"><div class="head"><a href="./tentai-navi/"><img class="icon" src="img/tentai.png" alt="天体観測ナビのアイコン" width="72" height="72"></a><div class="body"><b>天体観測ナビ</b><span>今夜の月と惑星、星空の暗さがわかる、星空観察のアプリ（iPhone / Android）</span></div></div>
   <div class="stores"><a href="https://apps.apple.com/jp/app/id6840691105">App Store（iPhone）</a><a href="https://play.google.com/store/apps/details?id=com.endomotoki.tentai">Google Play（Android）</a><a href="./tentai-navi/">紹介ページ</a></div></div>
-<div class="app"><b>光洋バスナビ</b><span>いわき光洋高校発着の路線バス・スクールバスの時刻表をタップだけで見られるアプリ</span>
+<div class="app"><div class="head"><img class="icon" src="img/koyobus.png" alt="光洋バスナビのアイコン" width="72" height="72"><div class="body"><b>光洋バスナビ</b><span>いわき光洋高校発着の路線バス・スクールバスの時刻表をタップだけで見られるアプリ</span></div></div>
   <div class="stores"><a href="https://apps.apple.com/jp/app/id1209051575">App Store（iPhone）</a><a href="https://play.google.com/store/apps/details?id=net.aquacentral.koyobus">Google Play（Android）</a></div></div>
 </main></body></html>

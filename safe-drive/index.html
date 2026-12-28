@@ -46,7 +46,6 @@ footer a{color:var(--muted);display:inline-block;margin:2px 10px}
 .promo .go a{display:block;padding:7px 14px;border-radius:999px;background:#1f5fa8;color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;text-align:center}
 @media (max-width:520px){.promo{flex-wrap:wrap}.promo .t{flex:1 0 calc(100% - 80px)}.promo .go{flex-direction:row;width:100%}.promo .go a{flex:1}}
 a:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
-.soon{display:inline-block;font-weight:700;padding:12px 26px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc)}
 .promo+.promo{margin-top:12px}
 </style>
 </head>
@@ -55,8 +54,10 @@ a:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
   <img class="icon" src="img/icon.png" alt="安全運転トレーニングのアイコン">
   <h1>安全運転<wbr>トレーニング</h1>
   <p class="lead">塀のかげ、止まっている車の向こう、雨の夜道。事故の多い場面を運転席から走り、見えない危険に早く気づく練習ができるゲームです。</p>
-  <!-- 公開されたら、ほかの2本と同じストアのボタンに替える（App Store: id6850704955、Google Play: com.endomotoki.safedrive） -->
-  <div class="stores"><span class="soon">App Store・Google Play で近日公開</span></div>
+  <div class="stores">
+    <a class="btn" href="https://apps.apple.com/jp/app/id6850704955">App Store（iPhone / iPad）</a>
+    <a class="btn sub" href="https://play.google.com/store/apps/details?id=com.endomotoki.safedrive">Google Play（Android）</a>
+  </div>
 </header>
 
 <div class="shots" aria-label="ゲーム画面">
@@ -100,7 +101,10 @@ a:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
   </div>
 
   <div class="cta">
-    <div class="stores"><span class="soon">App Store・Google Play で近日公開</span></div>
+    <div class="stores">
+      <a class="btn" href="https://apps.apple.com/jp/app/id6850704955">App Store でダウンロード</a>
+      <a class="btn sub" href="https://play.google.com/store/apps/details?id=com.endomotoki.safedrive">Google Play で入手</a>
+    </div>
     <p class="note">基本無料（広告つき。運転中には出ません）。基本の6場面、クイズ、反応テスト、衝撃シミュレーションは無料で遊べます。応用の6場面は、広告を見て1つずつ、または買い切りでまとめて開けられます。買い切りでは、広告が消え、自由運転、すべての場面の夜と雨、何度でも受けられる危険予測テストも遊べます。</p>
   </div>
 
